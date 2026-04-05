@@ -1,0 +1,27 @@
+{
+  "best_model": "IsolationForest",
+  "best_params": {
+    "contamination": 0.03,
+    "n_estimators": 50
+  },
+  "val_metrics": {
+    "F1": 0.5714,
+    "Precision": 1.0,
+    "Recall": 0.4,
+    "ROC_AUC": 0.9263,
+    "best_params": {
+      "contamination": 0.03,
+      "n_estimators": 50
+    }
+  },
+  "test_metrics": {
+    "F1": 0.0,
+    "Precision": 0.0,
+    "Recall": 0.0,
+    "ROC_AUC": 0.8121,
+    "best_params": {
+      "contamination": 0.03,
+      "n_estimators": 50
+    }
+  }
+}

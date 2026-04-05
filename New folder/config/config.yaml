@@ -1,0 +1,87 @@
+project:
+  name: "Smart Retail Loss & Demand Optimization System"
+  version: "1.0.0"
+  author: "ML Engineer"
+
+paths:
+  data_raw: "data/retail_data.csv"
+  data_processed: "data/processed_data.csv"
+  models_dir: "models/"
+  logs_dir: "logs/"
+  reports_dir: "reports/"
+
+data_generation:
+  n_samples: 15000
+  n_stores: 20
+  n_products: 50
+  start_date: "2022-01-01"
+  end_date: "2024-12-31"
+  anomaly_rate: 0.05
+  random_seed: 42
+
+preprocessing:
+  test_size: 0.2
+  val_size: 0.1
+  random_seed: 42
+  target_demand: "units_sold"
+  target_anomaly: "is_anomaly"
+  categorical_features:
+    - store_id
+    - product_id
+    - category
+    - day_of_week
+    - season
+    - promotion_type
+  numerical_features:
+    - price
+    - discount_pct
+    - competitor_price
+    - temperature
+    - foot_traffic
+    - stock_level
+    - reorder_point
+    - days_since_restock
+    - units_sold_lag1
+    - units_sold_lag7
+    - units_sold_rolling7
+    - units_sold_rolling30
+
+demand_models:
+  ridge:
+    alpha: [0.01, 0.1, 1.0, 10.0, 100.0]
+  lasso:
+    alpha: [0.001, 0.01, 0.1, 1.0]
+  random_forest:
+    n_estimators: [100, 200]
+    max_depth: [10, 20, null]
+    min_samples_split: [2, 5]
+  gradient_boosting:
+    n_estimators: [100, 200]
+    learning_rate: [0.05, 0.1, 0.2]
+    max_depth: [3, 5]
+  extra_trees:
+    n_estimators: [100, 200]
+    max_depth: [10, 20]
+
+anomaly_models:
+  isolation_forest:
+    contamination: [0.03, 0.05, 0.08]
+    n_estimators: [100, 200]
+    max_samples: ["auto", 256]
+  one_class_svm:
+    nu: [0.03, 0.05, 0.1]
+    kernel: ["rbf"]
+    gamma: ["scale", "auto"]
+  lof:
+    n_neighbors: [10, 20, 30]
+    contamination: [0.03, 0.05, 0.08]
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  timeout: 30
+
+dashboard:
+  port: 8501
+  refresh_interval: 300

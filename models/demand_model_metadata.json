@@ -1,0 +1,104 @@
+{
+  "best_model": "GradientBoosting",
+  "best_params": {
+    "learning_rate": 0.1,
+    "max_depth": 3,
+    "n_estimators": 100
+  },
+  "val_metrics": {
+    "RMSE": 8.3439,
+    "MAE": 5.5701,
+    "R2": 0.9632,
+    "MAPE": 640727.73,
+    "best_params": {
+      "learning_rate": 0.1,
+      "max_depth": 3,
+      "n_estimators": 100
+    },
+    "train_time_sec": 2.43
+  },
+  "test_metrics": {
+    "RMSE": 9.9487,
+    "MAE": 6.0129,
+    "R2": 0.9498,
+    "MAPE": 13.5,
+    "best_params": {
+      "learning_rate": 0.1,
+      "max_depth": 3,
+      "n_estimators": 100
+    },
+    "train_time_sec": 2.43
+  },
+  "all_results": {
+    "val": {
+      "Ridge": {
+        "RMSE": 33.6062,
+        "MAE": 27.2858,
+        "R2": 0.4036,
+        "MAPE": 4781843.11,
+        "best_params": {
+          "alpha": 10.0
+        },
+        "train_time_sec": 6.98
+      },
+      "RandomForest": {
+        "RMSE": 8.759,
+        "MAE": 6.0616,
+        "R2": 0.9595,
+        "MAPE": 6980028.97,
+        "best_params": {
+          "max_depth": 20,
+          "n_estimators": 100
+        },
+        "train_time_sec": 1.67
+      },
+      "GradientBoosting": {
+        "RMSE": 8.3439,
+        "MAE": 5.5701,
+        "R2": 0.9632,
+        "MAPE": 640727.73,
+        "best_params": {
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "n_estimators": 100
+        },
+        "train_time_sec": 2.43
+      }
+    },
+    "test": {
+      "Ridge": {
+        "RMSE": 33.1404,
+        "MAE": 28.4584,
+        "R2": 0.4428,
+        "MAPE": 106.55,
+        "best_params": {
+          "alpha": 10.0
+        },
+        "train_time_sec": 6.98
+      },
+      "RandomForest": {
+        "RMSE": 11.724,
+        "MAE": 7.5423,
+        "R2": 0.9303,
+        "MAPE": 18.92,
+        "best_params": {
+          "max_depth": 20,
+          "n_estimators": 100
+        },
+        "train_time_sec": 1.67
+      },
+      "GradientBoosting": {
+        "RMSE": 9.9487,
+        "MAE": 6.0129,
+        "R2": 0.9498,
+        "MAPE": 13.5,
+        "best_params": {
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "n_estimators": 100
+        },
+        "train_time_sec": 2.43
+      }
+    }
+  }
+}

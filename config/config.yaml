@@ -1,0 +1,53 @@
+data_generation:
+  random_seed: 42
+  n_samples: 1000
+  n_stores: 5
+  n_products: 10
+  start_date: "2023-01-01"
+  end_date: "2023-12-31"
+  anomaly_rate: 0.05
+
+paths:
+  data_raw: "data/retail_data.csv"
+
+preprocessing:
+  numerical_features:
+    - "price"
+    - "discount_pct"
+    - "competitor_price"
+    - "temperature"
+    - "foot_traffic"
+    - "stock_level"
+    - "reorder_point"
+    - "days_since_restock"
+    - "units_sold_lag1"
+    - "units_sold_lag7"
+    - "units_sold_rolling7"
+    - "units_sold_rolling30"
+    - "revenue"
+    - "cogs"
+    - "gross_profit"
+    - "shrinkage_value"
+    - "shrinkage_rate"
+  categorical_features:
+    - "store_id"
+    - "product_id"
+    - "category"
+    - "season"
+    - "promotion_type"
+  target_demand: "units_sold"
+  test_size: 0.2
+  val_size: 0.2
+  random_seed: 42
+
+training:
+  model_path: "models/retail_model.pkl"
+  test_size: 0.2
+  random_state: 42
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+
+dashboard:
+  port: 8501
